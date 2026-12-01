@@ -27,21 +27,23 @@ public class CarpintariaController {
     /**
      * Abre o menu principal da carpintaria e direciona as opções escolhidas pelo jogador.
      *
-     * @param jogador jogador atualmente em sessão
+     * @param jogadorInicial jogador atualmente em sessão
      */
-    public void abrirMenu(Jogador jogador) {
+    public void abrirMenu(Jogador jogadorInicial) {
+        Long jogadorId = jogadorInicial.getId();
         carpintariaView.exibirBoasVindas();
         int op;
 
         do {
+            Jogador jogador = jogoFacade.carregarJogador(jogadorId);
             carpintariaView.exibirOpcoes();
             op = carpintariaView.lerOpcao();
 
             switch (op) {
-                case 1 -> fluxoConstruir(jogador);
-                case 2 -> fluxoAprimorar(jogador);
-                case 3 -> fluxoAprimorarFazenda(jogador);
-                case 4 -> carpintariaView.exibirConstrucoesAtuais(jogador.getFazenda().getConstrucoes());
+                case 1 -> fluxoConstruir(jogadorInicial);
+                case 2 -> fluxoAprimorar(jogadorInicial);
+                case 3 -> fluxoAprimorarFazenda(jogadorInicial);
+                case 4 -> carpintariaView.exibirConstrucoesAtuais(jogadorInicial.getFazenda().getConstrucoes());
                 case 0 -> carpintariaView.exibirMensagem("Saindo da carpintaria...");
             }
         } while (op != 0);

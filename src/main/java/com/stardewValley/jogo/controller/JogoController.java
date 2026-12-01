@@ -1,5 +1,6 @@
 package com.stardewValley.jogo.controller;
 
+import com.stardewValley.jogo.business.facade.JogoFacade;
 import com.stardewValley.jogo.infrastructure.entity.Jogador;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -26,6 +27,9 @@ public class JogoController {
     private RanchoController ranchoController;
 
     private final Scanner scanner = new Scanner(System.in);
+    @Autowired
+    private JogoFacade jogoFacade;
+
     /**
      * Inicia o fluxo do jogo exibindo o menu de seleção/criação de save.
      * Caso um jogador seja carregado, prossegue para o menu principal da partida.
@@ -40,19 +44,19 @@ public class JogoController {
 
         menuPrincipal(jogador);
     }
-    /**
+        /**
      * Exibe o painel de status do jogador e controla a navegação entre
      * os módulos do jogo até que o jogador opte por sair.
      *
-     * @param jogador jogador ativo na partida
+     * @param jogadorInicial jogador ativo na partida
      */
-    private void menuPrincipal(Jogador jogador) {
-        System.out.printf("Bem-vindo ao jogo, %s!%n", jogador.getNome());
+    private void menuPrincipal(Jogador jogadorInicial) {
+        Long jogadorId = jogadorInicial.getId();
+        System.out.printf("Bem-vindo ao jogo, %s!%n", jogadorInicial.getNome());
         int opcao = -1;
-
         do {
+            Jogador jogador = jogoFacade.carregarJogador(jogadorId);
             try {
-
             System.out.printf("""
                             \n========================================
                             Fazenda: %s | Dia: %d | Estação: %s
@@ -64,10 +68,10 @@ public class JogoController {
                             4 - Ir para a Carpintaria
                             0 - Sair
                             """,
-                    jogador.getFazenda().getNome(),
-                    jogador.getFazenda().getDia(),
-                    jogador.getFazenda().getEstacao().name().toLowerCase(),
-                    jogador.getDinheiro());
+                    jogadorInicial.getFazenda().getNome(),
+                    jogadorInicial.getFazenda().getDia(),
+                    jogadorInicial.getFazenda().getEstacao().name().toLowerCase(),
+                    jogadorInicial.getDinheiro());
 
             try {
                 opcao = scanner.nextInt();

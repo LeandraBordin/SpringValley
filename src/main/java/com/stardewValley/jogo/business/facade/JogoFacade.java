@@ -193,4 +193,8 @@ public class JogoFacade {
     public void comprarAnimal(Jogador jogador, TipoAnimal tipoAnimal, int quantidade, Construcao construcao) {
         ranchoService.comprarAnimal(jogador, tipoAnimal, quantidade, construcao);
     }
+
+    public Jogador carregarJogador(Long jogadorId) {
+       return jogadorService.carregarJogador(jogadorId);
+    }
 }

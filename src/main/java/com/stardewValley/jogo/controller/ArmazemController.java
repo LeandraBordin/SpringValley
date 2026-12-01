@@ -26,18 +26,20 @@ public class ArmazemController {
      * Abre o menu interativo do armazém e processa as opções escolhidas pelo jogador
      * até que a saída seja selecionada.
      *
-     * @param jogador jogador atualmente em sessão
+     * @param jogadorInicial jogador atualmente em sessão
      */
-    public void abrirMenu(Jogador jogador) {
-        armazemView.exibirMensagemBoasVindas(jogador);
+    public void abrirMenu(Jogador jogadorInicial) {
+        Long jogadorId = jogadorInicial.getId();
+        armazemView.exibirMensagemBoasVindas(jogadorInicial);
 
         int op = -1;
         do {
+            Jogador jogador = jogoFacade.carregarJogador(jogadorId);
             armazemView.exibirOpcoesLoja();
             op = armazemView.lerOpcaoPlanta(3);
 
             switch (op) {
-                case 1 -> realizarCompra(jogador, jogoFacade.getCatalogoSementes());
+                case 1 -> realizarCompra(jogadorInicial, jogoFacade.getCatalogoSementes());
                 case 2 -> {
                     Estacoes estacao = armazemView.lerEstacao();
                     if (estacao != null) {
@@ -45,11 +47,11 @@ public class ArmazemController {
                         if (catalogoEstacao.isEmpty()) {
                             armazemView.exibirMensagem("Nenhuma planta disponível para esta estação.");
                         } else {
-                            realizarCompra(jogador, catalogoEstacao);
+                            realizarCompra(jogadorInicial, catalogoEstacao);
                         }
                     }
                 }
-                case 3 -> realizarVenda(jogador);
+                case 3 -> realizarVenda(jogadorInicial);
                 case 0 -> armazemView.exibirMensagem("Saindo do armazém...");
             }
         } while (op != 0);

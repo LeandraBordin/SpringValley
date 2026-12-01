@@ -29,13 +29,15 @@ public class FazendaController {
      * Abre o menu principal da fazenda e despacha as ações disponíveis
      * utilizando comandos mapeados por opção.
      *
-     * @param jogador jogador atualmente em sessão
+     * @param jogadorInicial jogador atualmente em sessão
      */
-    public void abrirMenu(Jogador jogador) {
-        Fazenda fazenda = jogador.getFazenda();
+    public void abrirMenu(Jogador jogadorInicial) {
+        Long jogadorId = jogadorInicial.getId();
         int op;
 
         do {
+            final Jogador jogador = jogoFacade.carregarJogador(jogadorId);
+            final Fazenda fazenda = jogador.getFazenda();
             List<Construcao> galinheiros = fazenda.getConstrucoes().stream()
                     .filter(c -> c.getTipo().getCategoriaCompativel() == CategoriaConstrucao.GALINHEIRO)
                     .toList();
@@ -94,12 +96,20 @@ public class FazendaController {
      * Exibe o menu interno de uma construção específica para listar seus animais
      * e coletar os drops disponíveis.
      *
-     * @param construcao construção selecionada
-     * @param jogador    jogador atualmente em sessão
+     * @param construcaoInicial construção selecionada
+     * @param jogadorInicial    jogador atualmente em sessão
      */
-    private void menuAnimais(Construcao construcao, Jogador jogador) {
+    private void menuAnimais(Construcao construcaoInicial, Jogador jogadorInicial) {
+        Long jogadorId = jogadorInicial.getId();
+        Long construcaoId = construcaoInicial.getId();
         int op;
         do {
+            final Jogador jogador = jogoFacade.carregarJogador(jogadorId);
+            final Construcao construcao = jogador.getFazenda().getConstrucoes().stream()
+                    .filter(c -> construcaoId != null && construcaoId.equals(c.getId()))
+                    .findFirst()
+                    .orElse(construcaoInicial);
+
             long dropsDisponiveis = construcao.getAnimais().stream()
                     .filter(Animal::isDropDisponivel)
                     .count();
