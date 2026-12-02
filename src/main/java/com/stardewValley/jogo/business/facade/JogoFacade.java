@@ -193,12 +193,25 @@ public class JogoFacade {
     public void comprarAnimal(Jogador jogador, TipoAnimal tipoAnimal, int quantidade, Construcao construcao) {
         ranchoService.comprarAnimal(jogador, tipoAnimal, quantidade, construcao);
     }
-
-    public Jogador carregarJogador(Long jogadorId) {
-       return jogadorService.carregarJogador(jogadorId);
-    }
-
+    /**
+     * Delega ao serviço de rancho a compra de um item e a aplicação do seu efeito
+     * na fazenda ou na construção selecionada.
+     *
+     * @param jogador    jogador que realiza a compra
+     * @param item       item de rancho a ser adquirido
+     * @param construcao construção de destino, quando aplicável ao item escolhido
+     */
     public void comprarItem(Jogador jogador, ItemRancho item,Construcao construcao){
         ranchoService.comprarItem(jogador,item,construcao);
+    }
+    // --- JOGADOR ---
+    /**
+     * Carrega um jogador a partir do seu identificador para recuperação de estado e progresso.
+     *
+     * @param jogadorId identificador único do jogador
+     * @return instância de {@link Jogador} correspondente ao identificador informado
+     */
+    public Jogador carregarJogador(Long jogadorId) {
+        return jogadorService.carregarJogador(jogadorId);
     }
 }

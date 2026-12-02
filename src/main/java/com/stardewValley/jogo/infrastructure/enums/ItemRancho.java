@@ -1,5 +1,8 @@
 package com.stardewValley.jogo.infrastructure.enums;
-
+/**
+ * Representa os itens especiais disponíveis para compra no rancho,
+ * contendo seu nome de exibição, preço e descrição de uso.
+ */
 public enum ItemRancho {
     BALDE("Balde", 150, "Necessario para coletar leite"),
     TESOURA("Tesoura", 200, "Necessaria para coletar la"),

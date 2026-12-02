@@ -65,7 +65,23 @@ public class RanchoService {
 
         jogadorRepository.save(jogador);
     }
-
+    /**
+     * Realiza a compra de um item de rancho para o jogador e aplica seu efeito
+     * na fazenda ou na construção selecionada dentro de uma transação.
+     *
+     * <p>Itens como {@code BALDE} e {@code TESOURA} são ativados na fazenda do
+     * jogador (permitindo apenas uma unidade de cada), enquanto {@code AQUECEDOR}
+     * exige uma construção válida e é instalado nela caso ainda não exista.</p>
+     *
+     * @param jogador    jogador que está efetuando a compra
+     * @param item       tipo de item de rancho a ser adquirido
+     * @param construcao construção de destino, obrigatória quando {@code item} for {@code ItemRancho.AQUECEDOR}
+     * @throws IllegalArgumentException se {@code jogador} ou {@code item} forem nulos,
+     *                                  ou se {@code construcao} for nula ao comprar um aquecedor
+     * @throws IllegalStateException    se o jogador já possuir o item na fazenda,
+     *                                  se a construção já tiver aquecedor instalado ou
+     *                                  se o saldo do jogador for insuficiente
+     */
     @Transactional
     public void comprarItem(Jogador jogador, ItemRancho item, Construcao construcao) {
         if (jogador == null || item == null) {

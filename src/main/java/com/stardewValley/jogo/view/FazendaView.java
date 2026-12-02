@@ -185,7 +185,6 @@ public class FazendaView extends ConsoleView {
             System.out.printf("⚠ %d planta(s) morreram na mudança de estação.%n", mortas);
         }
     }
-
     /**
      * Solicita ao jogador quantos dias deseja passar de uma vez.
      *

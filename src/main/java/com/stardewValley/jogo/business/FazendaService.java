@@ -27,7 +27,6 @@ public class FazendaService {
     /**
      * Consolida os resultados de uma operação de colheita em massa.
      */
-
     public static class ResumoColheita {
         private final int quantidadeColhida;
         private final int valorEstimadoTotal;
@@ -197,17 +196,29 @@ public class FazendaService {
         }
         return coletados;
     }
-
+    /**
+     * Verifica se falta alguma ferramenta obrigatória na fazenda para coletar
+     * o drop do animal informado.
+     *
+     * @param animal  animal cujo requisito de ferramenta será avaliado
+     * @param fazenda fazenda onde os itens disponíveis são verificados
+     * @return {@code true} se o animal exigir balde ou tesoura e a fazenda não possuir o item correspondente;
+     *         {@code false} caso contrário
+     */
     private boolean faltaFerramenta(Animal animal, Fazenda fazenda) {
         TipoAnimal tipo = animal.getTipoAnimal();
         return (tipo.isExigeBalde() && !fazenda.isTemBalde())
                 || (tipo.isExigeTesoura() && !fazenda.isTemTesoura());
     }
-
+    /**
+     * Retorna a descrição textual da ferramenta exigida pelo tipo de animal.
+     *
+     * @param tipo tipo de animal avaliado
+     * @return {@code "um balde"} se o tipo exigir balde, ou {@code "uma tesoura"} caso contrário
+     */
     private String nomeFerramenta(TipoAnimal tipo) {
         return tipo.isExigeBalde() ? "um balde" : "uma tesoura";
     }
-
     /**
      * Retorna o próximo nível de expansão disponível para a fazenda.
      *
