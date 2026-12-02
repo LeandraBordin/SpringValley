@@ -54,7 +54,7 @@ O projeto é estruturado em três camadas principais para garantir separação d
 | **Capacidade** | O nível atual da fazenda define o limite máximo de espaços disponíveis para plantio. |
 | **Economia** | O jogador inicia com um saldo base; os valores de compra e venda de itens, sementes e produtos são fixos. |
 | **Ferramentas** | A coleta de recursos exige o equipamento correspondente (*balde* para vacas; *tesoura* para ovelhas). |
-| **Clima (Inverno)** | Durante o inverno, os animais interrompem a produção de recursos caso o rancho não possua um aquecedor ativo. |
+| **Clima** | Durante o inverno, os animais interrompem a produção de recursos caso o rancho não possua um aquecedor ativo. |
 
 ---
 
@@ -73,5 +73,8 @@ As seguintes entidades e estados são armazenados e gerenciados no banco de dado
 
 ## 👥 Autores
 
-* **Gabriel de Oliveira** - [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gabones-biggest) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/dev-gabones)
-* **Leandra Gornicki Bordin** - [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/LeandraBordin) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/leandragornickibordin)
+* **Gabriel de Oliveira**
+* [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gabones-biggest) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/dev-gabones)
+
+* **Leandra Gornicki Bordin**
+* [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/LeandraBordin) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/leandragornickibordin)
