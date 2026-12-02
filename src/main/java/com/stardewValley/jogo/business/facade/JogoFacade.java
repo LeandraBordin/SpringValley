@@ -39,7 +39,6 @@ public class JogoFacade {
     @Transactional
     public int passarDia(Jogador jogador) {
         int plantasMortas = jogador.getFazenda().passarDia();
-        // Quando migrar o RanchoService, basta adicionar a rotina diária dos animais aqui
         jogadorService.salvarProgresso(jogador);
         return plantasMortas;
     }

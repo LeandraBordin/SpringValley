@@ -249,10 +249,6 @@ public class Fazenda implements Serializable {
         this.totalDias = totalDias;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public boolean isTemTesoura() {
         return Boolean.TRUE.equals(temTesoura);
     }

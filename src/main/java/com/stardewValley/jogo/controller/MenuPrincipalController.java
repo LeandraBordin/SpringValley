@@ -39,7 +39,6 @@ public class MenuPrincipalController {
 
             System.out.println("Jogador " + criado.getNome() + " criado com sucesso!");
         } catch (IllegalStateException | IllegalArgumentException e) {
-            // Captura tanto "Limite de jogadores atingido!" quanto erros de nome vazio
             System.out.println(e.getMessage());
         }
     }
