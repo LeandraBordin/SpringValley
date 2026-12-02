@@ -68,10 +68,10 @@ public class JogoController {
                             4 - Ir para a Carpintaria
                             0 - Sair
                             """,
-                    jogadorInicial.getFazenda().getNome(),
-                    jogadorInicial.getFazenda().getDia(),
-                    jogadorInicial.getFazenda().getEstacao().name().toLowerCase(),
-                    jogadorInicial.getDinheiro());
+                    jogador.getFazenda().getNome(),
+                    jogador.getFazenda().getDia(),
+                    jogador.getFazenda().getEstacao().name().toLowerCase(),
+                    jogador.getDinheiro());
 
             try {
                 opcao = scanner.nextInt();

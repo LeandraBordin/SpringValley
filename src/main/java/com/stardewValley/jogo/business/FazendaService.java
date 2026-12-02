@@ -2,7 +2,9 @@ package com.stardewValley.jogo.business;
 
 import com.stardewValley.jogo.business.factory.PlantaFactory;
 import com.stardewValley.jogo.infrastructure.entity.*;
+import com.stardewValley.jogo.infrastructure.enums.Estacoes;
 import com.stardewValley.jogo.infrastructure.enums.NivelFazenda;
+import com.stardewValley.jogo.infrastructure.enums.TipoAnimal;
 import com.stardewValley.jogo.infrastructure.enums.TipoPlanta;
 import com.stardewValley.jogo.infrastructure.repository.JogadorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -163,24 +165,49 @@ public class FazendaService {
                 .findFirst()
                 .orElse(construcaoParam);
 
-        int coletados = 0;
-
-        for (Animal animal : construcao.getAnimais()) {
-            if (animal.isDropDisponivel()) {
-                String nomeDrop = animal.getTipoAnimal().getDrop();
-                int valorDrop = animal.getTipoAnimal().getValorDrop();
-
-                adicionarAoEstoque(fazenda, nomeDrop, valorDrop, 1);
-                animal.coletarDrop();
-                coletados++;
-            }
+        if (fazenda.getEstacao() == Estacoes.INVERNO && !construcao.isAquecedorInstalado()) {
+            throw new IllegalStateException(
+                    "Está inverno e essa construção não tem aquecedor. Os animais não produzem!");
         }
+
+        int coletados = 0;
+        String ferramentaFaltando = null;
+        for (Animal animal : construcao.getAnimais()) {
+            if (!animal.isDropDisponivel()) continue;
+
+            if (faltaFerramenta(animal, fazenda)) {
+                ferramentaFaltando = nomeFerramenta(animal.getTipoAnimal());
+                continue;
+            }
+
+            String nomeDrop = animal.getTipoAnimal().getDrop();
+            int valorDrop = animal.getTipoAnimal().getValorDrop();
+            adicionarAoEstoque(fazenda, nomeDrop, valorDrop, 1);
+            animal.coletarDrop();
+            coletados++;
+        }
+
+        if (coletados == 0 && ferramentaFaltando != null) {
+            throw new IllegalStateException("Você precisa de " + ferramentaFaltando + " para coletar esses drops!");
+        }
+
 
         if (coletados > 0) {
             jogadorRepository.save(jogador);
         }
         return coletados;
     }
+
+    private boolean faltaFerramenta(Animal animal, Fazenda fazenda) {
+        TipoAnimal tipo = animal.getTipoAnimal();
+        return (tipo.isExigeBalde() && !fazenda.isTemBalde())
+                || (tipo.isExigeTesoura() && !fazenda.isTemTesoura());
+    }
+
+    private String nomeFerramenta(TipoAnimal tipo) {
+        return tipo.isExigeBalde() ? "um balde" : "uma tesoura";
+    }
+
     /**
      * Retorna o próximo nível de expansão disponível para a fazenda.
      *

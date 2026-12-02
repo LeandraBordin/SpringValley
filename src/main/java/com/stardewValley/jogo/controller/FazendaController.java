@@ -19,7 +19,7 @@ import java.util.*;
  */
 @Component
 public class FazendaController {
-
+    private static final int MAX_DIAS_POR_VEZ = 112; // 1 ano (4 estacoes x 28 dias)
     @Autowired
     private JogoFacade jogoFacade;
 
@@ -62,7 +62,7 @@ public class FazendaController {
             comandos.put(2, () -> executarColherTudo(jogador));
             comandos.put(3, () -> executarPassarDia(jogador, fazenda));
             comandos.put(0, () -> fazendaView.exibirMensagem("Voltando..."));
-
+            comandos.put(6, () -> executarPassarVariosDias(jogador));
             if (!galinheiros.isEmpty()) {
                 comandos.put(4, () -> menuConstrucao(galinheiros, jogador));
             }
@@ -194,5 +194,33 @@ public class FazendaController {
         PassarDiaCommand command = new PassarDiaCommand(jogoFacade, jogador);
         command.executar();
         fazendaView.exibirResumoPassarDia(fazenda, command.getPlantasMortas());
+    }
+    /**
+     * Pede ao jogador a quantidade de dias e executa a passagem de dia
+     * repetidamente, acumulando as plantas mortas por mudança de estação.
+     *
+     * @param jogador jogador em sessão
+     */
+    private void executarPassarVariosDias(Jogador jogador) {
+        int dias = fazendaView.pedirQuantidadeDias();
+        if (dias <= 0) return;
+
+        if (dias > MAX_DIAS_POR_VEZ) {
+            fazendaView.exibirMensagem("Voce so pode passar ate " + MAX_DIAS_POR_VEZ + " dias de uma vez.");
+            return;
+        }
+
+        Long jogadorId = jogador.getId();
+        int totalMortas = 0;
+
+        for (int i = 0; i < dias; i++) {
+            Jogador atual = jogoFacade.carregarJogador(jogadorId);
+            PassarDiaCommand command = new PassarDiaCommand(jogoFacade, atual);
+            command.executar();
+            totalMortas += command.getPlantasMortas();
+        }
+
+        Jogador atualizado = jogoFacade.carregarJogador(jogadorId);
+        fazendaView.exibirResumoPassarVariosDias(atualizado.getFazenda(), dias, totalMortas);
     }
 }

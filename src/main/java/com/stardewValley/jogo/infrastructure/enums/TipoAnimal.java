@@ -11,28 +11,32 @@ import com.stardewValley.jogo.infrastructure.interfaces.Compravel;
 public enum TipoAnimal implements Armazenavel, Compravel {
 
     /** Galinha: produz Ovo e é alojada em Galinheiro. */
-    GALINHA ("Galinha",  800,  "Ovo",   100, CategoriaConstrucao.GALINHEIRO),
+    GALINHA ("Galinha",  800,  "Ovo",   100, CategoriaConstrucao.GALINHEIRO, false,false),
 
     /** Ovelha: produz Lã e é alojada em Celeiro. */
-    OVELHA  ("Ovelha",  8000,  "Lã",    500, CategoriaConstrucao.CELEIRO),
+    OVELHA  ("Ovelha",  8000,  "Lã",    500, CategoriaConstrucao.CELEIRO,false,true ),
 
     /** Porco: produz Trufa e é alojado em Celeiro. */
-    PORCO   ("Porco",   16000, "Trufa", 900, CategoriaConstrucao.CELEIRO),
+    PORCO   ("Porco",   16000, "Trufa", 900, CategoriaConstrucao.CELEIRO,false,false ),
 
     /** Vaca: produz Leite e é alojada em Celeiro. */
-    VACA    ("Vaca",    1500,  "Leite", 250, CategoriaConstrucao.CELEIRO);
+    VACA    ("Vaca",    1500,  "Leite", 250, CategoriaConstrucao.CELEIRO, true,false );
     private final String nomeAnimal;
     private final int precoCompra;
     private final String drop;
     private final int valorDrop;
     private final CategoriaConstrucao construcaoCompativel;
+    private final boolean exigeBalde;
+    private final boolean exigeTesoura;
 
-    TipoAnimal(String nomeAnimal, int precoCompra, String drop, int valorDrop, CategoriaConstrucao construcaoCompativel) {
+    TipoAnimal(String nomeAnimal, int precoCompra, String drop, int valorDrop, CategoriaConstrucao construcaoCompativel, boolean exigeBalde, boolean exigeTesoura) {
         this.nomeAnimal = nomeAnimal;
         this.precoCompra = precoCompra;
         this.drop = drop;
         this.valorDrop = valorDrop;
         this.construcaoCompativel = construcaoCompativel;
+        this.exigeBalde = exigeBalde;
+        this.exigeTesoura = exigeTesoura;
     }
 
     /**
@@ -70,5 +74,13 @@ public enum TipoAnimal implements Armazenavel, Compravel {
 
     public CategoriaConstrucao getConstrucaoCompativel() {
         return construcaoCompativel;
+    }
+
+    public boolean isExigeBalde() {
+        return exigeBalde;
+    }
+
+    public boolean isExigeTesoura() {
+        return exigeTesoura;
     }
 }

@@ -39,7 +39,7 @@ public class ArmazemController {
             op = armazemView.lerOpcaoPlanta(3);
 
             switch (op) {
-                case 1 -> realizarCompra(jogadorInicial, jogoFacade.getCatalogoSementes());
+                case 1 -> realizarCompra(jogador, jogoFacade.getCatalogoSementes());
                 case 2 -> {
                     Estacoes estacao = armazemView.lerEstacao();
                     if (estacao != null) {
@@ -47,11 +47,11 @@ public class ArmazemController {
                         if (catalogoEstacao.isEmpty()) {
                             armazemView.exibirMensagem("Nenhuma planta disponível para esta estação.");
                         } else {
-                            realizarCompra(jogadorInicial, catalogoEstacao);
+                            realizarCompra(jogador, catalogoEstacao);
                         }
                     }
                 }
-                case 3 -> realizarVenda(jogadorInicial);
+                case 3 -> realizarVenda(jogador);
                 case 0 -> armazemView.exibirMensagem("Saindo do armazém...");
             }
         } while (op != 0);

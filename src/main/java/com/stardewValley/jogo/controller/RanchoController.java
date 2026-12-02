@@ -1,5 +1,6 @@
 package com.stardewValley.jogo.controller;
 
+import com.stardewValley.jogo.infrastructure.enums.ItemRancho;
 import com.stardewValley.jogo.view.RanchoView;
 import com.stardewValley.jogo.business.facade.JogoFacade;
 import com.stardewValley.jogo.infrastructure.entity.Construcao;
@@ -33,13 +34,15 @@ public class RanchoController {
             ranchoView.exibirOpcoes();
             op = ranchoView.lerOpcao();
             if (op == 0) return;
-            if (op < 0 || op > 1){
+            if (op < 0 || op > 2){
                 ranchoView.exibirMensagem("Opcao invalida!");
                 return;
             }
             switch (op) {
                 case 1 -> fluxoComprarAnimal(jogador);
+                case 2 -> fluxoComprarItem(jogador);
                 case 0 -> ranchoView.exibirMensagem("Saindo do rancho...");
+                default -> ranchoView.exibirMensagem("Opcao invalida!");
             }
         } while (op != 0);
     }
@@ -99,6 +102,51 @@ public class RanchoController {
         try {
             jogoFacade.comprarAnimal(jogador, animalEscolhido, quantidade, construcaoEscolhida);
             ranchoView.exibirSucessoCompra(animalEscolhido, quantidade, total, jogador.getDinheiro());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            ranchoView.exibirMensagem("Erro na compra: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Conduz o fluxo de compra de itens do rancho (balde, tesoura e aquecedor).
+     * O aquecedor exige a escolha da construção onde será instalado.
+     *
+     * @param jogador jogador que realizará a compra
+     */
+    private void fluxoComprarItem(Jogador jogador)  {
+        ItemRancho[] itens = ItemRancho.values();
+        ranchoView.exibirCatalogoItens(itens, jogador.getDinheiro());
+
+        int opcaoItem = ranchoView.lerOpcao();
+        if (opcaoItem == 0) return;
+        if (opcaoItem < 0 || opcaoItem > itens.length) {
+            ranchoView.exibirMensagem("Opcao invalida!");
+            return;
+        }
+        ItemRancho itemEscolhido = itens[opcaoItem - 1];
+
+        Construcao construcaoAlvo = null;
+        if (itemEscolhido == ItemRancho.AQUECEDOR) {
+            List<Construcao> construcoes = jogador.getFazenda().getConstrucoes();
+            if (construcoes.isEmpty()) {
+                ranchoView.exibirMensagem("Voce precisa construir um Galinheiro ou Celeiro na Carpintaria primeiro!");
+                return;
+            }
+
+            ranchoView.exibirConstrucoesCompativeis(construcoes);
+            int opcaoConstrucao = ranchoView.lerOpcao();
+            if (opcaoConstrucao == 0) return;
+            if (opcaoConstrucao < 0 || opcaoConstrucao > construcoes.size()) {
+                ranchoView.exibirMensagem("Opcao invalida!");
+                return;
+            }
+            construcaoAlvo = construcoes.get(opcaoConstrucao - 1);
+        }
+
+        try {
+            jogoFacade.comprarItem(jogador, itemEscolhido, construcaoAlvo);
+            ranchoView.exibirMensagem(String.format("✔ %s comprado! Saldo restante: G$%d",
+                    itemEscolhido.getNome(), jogador.getDinheiro()));
         } catch (IllegalArgumentException | IllegalStateException e) {
             ranchoView.exibirMensagem("Erro na compra: " + e.getMessage());
         }

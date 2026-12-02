@@ -40,10 +40,10 @@ public class CarpintariaController {
             op = carpintariaView.lerOpcao();
 
             switch (op) {
-                case 1 -> fluxoConstruir(jogadorInicial);
-                case 2 -> fluxoAprimorar(jogadorInicial);
-                case 3 -> fluxoAprimorarFazenda(jogadorInicial);
-                case 4 -> carpintariaView.exibirConstrucoesAtuais(jogadorInicial.getFazenda().getConstrucoes());
+                case 1 -> fluxoConstruir(jogador);
+                case 2 -> fluxoAprimorar(jogador);
+                case 3 -> fluxoAprimorarFazenda(jogador);
+                case 4 -> carpintariaView.exibirConstrucoesAtuais(jogador.getFazenda().getConstrucoes());
                 case 0 -> carpintariaView.exibirMensagem("Saindo da carpintaria...");
             }
         } while (op != 0);

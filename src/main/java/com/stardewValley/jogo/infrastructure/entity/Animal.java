@@ -44,6 +44,13 @@ public class Animal implements Serializable {
         }
     }
 
+    public void passarDiaSemProducao() {
+        dias++;
+        if (!adulto && dias >= 5) {
+            adulto = true;
+        }
+    }
+
     public void coletarDrop() {
         dropDisponivel = false;
     }

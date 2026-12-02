@@ -45,7 +45,10 @@ public class Fazenda implements Serializable {
     private List <Construcao> construcoes;
     @Enumerated(EnumType.STRING)
     private NivelFazenda nivel;
-
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private Boolean temBalde = false;
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private Boolean temTesoura = false;
     public Fazenda(String nome) {
         setNome(nome);
         setEstacao(Estacoes.PRIMAVERA);
@@ -72,10 +75,17 @@ public class Fazenda implements Serializable {
     /**
      * Avança um dia para todos os animais alojados nas construções da fazenda.
      */
-    public void passarDiaAnimais(){
+    public void passarDiaAnimais() {
         for (Construcao construcao : construcoes) {
+            boolean semAquecimento = this.estacao == Estacoes.INVERNO
+                    && !construcao.isAquecedorInstalado();
+
             for (Animal animal : construcao.getAnimais()) {
-                animal.passarDia();
+                if (semAquecimento) {
+                    animal.passarDiaSemProducao();
+                } else {
+                    animal.passarDia();
+                }
             }
         }
     }
@@ -239,6 +249,25 @@ public class Fazenda implements Serializable {
         this.totalDias = totalDias;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public boolean isTemTesoura() {
+        return Boolean.TRUE.equals(temTesoura);
+    }
+
+    public void setTemTesoura(boolean temTesoura) {
+        this.temTesoura = temTesoura;
+    }
+
+    public boolean isTemBalde() {
+        return Boolean.TRUE.equals(temBalde);
+    }
+
+    public void setTemBalde(boolean temBalde) {
+        this.temBalde = temBalde;
+    }
 
     @Override
     public String toString() {
@@ -266,4 +295,5 @@ public class Fazenda implements Serializable {
     public int hashCode() {
         return Objects.hash(id, nome, estacao, dia, totalDias, plantasPlantadas, estoqueSementes, estoque, construcoes, nivel);
     }
+
 }

@@ -3,6 +3,7 @@ package com.stardewValley.jogo.view;
 
 
 import com.stardewValley.jogo.infrastructure.entity.Construcao;
+import com.stardewValley.jogo.infrastructure.enums.ItemRancho;
 import com.stardewValley.jogo.infrastructure.enums.TipoAnimal;
 import org.springframework.stereotype.Component;
 
@@ -33,9 +34,10 @@ public class RanchoView extends ConsoleView {
      */
     public void exibirOpcoes() {
         System.out.println("""
-                1 - Comprar animais
-                0 - Sair
-                """);
+            1 - Comprar animais
+            2 - Comprar itens
+            0 - Sair
+            """);
     }
     /**
      * Exibe o catálogo de animais disponíveis para compra.
@@ -178,5 +180,27 @@ public class RanchoView extends ConsoleView {
         System.out.printf("%n✔ Compra realizada com sucesso!%n  %dx %s adicionado(s) ao rancho.%n  Valor pago    : G$%d%n  Saldo restante: G$%d%n%n",
                 quantidade, animal.getNomeAnimal(), total, saldoRestante);
     }
+    /**
+     * Exibe o catálogo de itens do rancho com preço e descrição,
+     * acompanhado do saldo atual e da instrução de cancelamento.
+     *
+     * @param itens Itens disponíveis para compra
+     * @param saldo Saldo atual do jogador
+     */
+    public void exibirCatalogoItens(ItemRancho[] itens, int saldo) {
+        System.out.println("\n╔══════════════════════════════════════════╗");
+        System.out.println("║            ITENS DO RANCHO               ║");
+        System.out.println("╚══════════════════════════════════════════╝");
 
+        for (int i = 0; i < itens.length; i++) {
+            ItemRancho item = itens[i];
+            System.out.printf("%d - %s (G$%d)%n    %s%n",
+                    i + 1,
+                    item.getNome(),
+                    item.getPreco(),
+                    item.getDescricao());
+        }
+        System.out.printf("%nSeu saldo atual: G$%d%n", saldo);
+        System.out.println("Digite 0 para cancelar.");
+    }
 }

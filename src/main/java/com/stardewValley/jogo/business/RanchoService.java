@@ -3,7 +3,9 @@ package com.stardewValley.jogo.business;
 import com.stardewValley.jogo.business.util.CalculadoraComercial;
 import com.stardewValley.jogo.infrastructure.entity.Animal;
 import com.stardewValley.jogo.infrastructure.entity.Construcao;
+import com.stardewValley.jogo.infrastructure.entity.Fazenda;
 import com.stardewValley.jogo.infrastructure.entity.Jogador;
+import com.stardewValley.jogo.infrastructure.enums.ItemRancho;
 import com.stardewValley.jogo.infrastructure.enums.TipoAnimal;
 import com.stardewValley.jogo.infrastructure.repository.JogadorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,6 +63,37 @@ public class RanchoService {
             construcao.adicionarAnimal(new Animal(tipoAnimal));
         }
 
+        jogadorRepository.save(jogador);
+    }
+
+    @Transactional
+    public void comprarItem(Jogador jogador, ItemRancho item, Construcao construcao) {
+        if (jogador == null || item == null) {
+            throw new IllegalArgumentException("Dados inválidos para compra de item.");
+        }
+
+        Fazenda fazenda = jogador.getFazenda();
+
+        switch (item) {
+            case BALDE -> {
+                if (fazenda.isTemBalde()) throw new IllegalStateException("Você já possui um balde.");
+                jogador.descontarDinheiro(item.getPreco());
+                fazenda.setTemBalde(true);
+            }
+            case AQUECEDOR -> {
+                if (construcao == null) throw new IllegalArgumentException("Escolha uma construção.");
+                if (construcao.isAquecedorInstalado()) {
+                    throw new IllegalStateException("Essa construção já tem aquecedor.");
+                }
+                jogador.descontarDinheiro(item.getPreco());
+                construcao.setAquecedorInstalado(true);
+            }
+            case TESOURA -> {
+                if (fazenda.isTemTesoura()) throw new IllegalStateException("Você já possui uma tesoura.");
+                jogador.descontarDinheiro(item.getPreco());
+                fazenda.setTemTesoura(true);
+            }
+        }
         jogadorRepository.save(jogador);
     }
 }

@@ -21,7 +21,14 @@ public class Construcao implements Serializable {
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "construcao_id")
     private List<Animal> animais;
-
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private Boolean aquecedorInstalado = false;
+    public Boolean isAquecedorInstalado() {
+        return aquecedorInstalado;
+    }
+    public void setAquecedorInstalado(boolean aquecedorInstalado) {
+        this.aquecedorInstalado = aquecedorInstalado;
+    }
     public Construcao(TipoConstrucao tipo) {
         this.tipo = tipo;
         this.animais = new ArrayList<>();

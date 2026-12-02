@@ -52,6 +52,7 @@ public class FazendaView extends ConsoleView {
         if (temCeleiro) {
             System.out.println("5 - Ir para o Celeiro");
         }
+        System.out.println("6 - Passar varios dias");
         System.out.println("0 - Voltar");
 
         return lerOpcao();
@@ -185,4 +186,27 @@ public class FazendaView extends ConsoleView {
         }
     }
 
+    /**
+     * Solicita ao jogador quantos dias deseja passar de uma vez.
+     *
+     * @return quantidade de dias informada (0 ou negativo para cancelar)
+     */
+    public int pedirQuantidadeDias() {
+        System.out.print("Quantos dias deseja passar? (0 para cancelar): ");
+        return lerOpcao();
+    }
+    /**
+     * Exibe o resumo após passar vários dias seguidos.
+     *
+     * @param fazenda Fazenda já atualizada
+     * @param dias    Quantidade de dias passados
+     * @param mortas  Total de plantas que morreram durante o período
+     */
+    public void exibirResumoPassarVariosDias(Fazenda fazenda, int dias, int mortas) {
+        System.out.printf("☀ %d dia(s) se passaram! Agora e dia %d (%s).%n",
+                dias, fazenda.getDia(), fazenda.getEstacao().name().toLowerCase());
+        if (mortas > 0) {
+            System.out.printf("⚠ %d planta(s) morreram nas mudancas de estacao.%n", mortas);
+        }
+    }
 }

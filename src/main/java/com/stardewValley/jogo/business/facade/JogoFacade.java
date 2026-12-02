@@ -197,4 +197,8 @@ public class JogoFacade {
     public Jogador carregarJogador(Long jogadorId) {
        return jogadorService.carregarJogador(jogadorId);
     }
+
+    public void comprarItem(Jogador jogador, ItemRancho item,Construcao construcao){
+        ranchoService.comprarItem(jogador,item,construcao);
+    }
 }
